@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:payment_app/Core/utilis/styles.dart';
+import 'package:payment_app/Feature/cart/presentation/view/payment_details_view.dart';
 import 'package:payment_app/Feature/cart/presentation/view/widgets/custom_button.dart';
 import 'package:payment_app/Feature/cart/presentation/view/widgets/order_info_item.dart';
 import 'package:payment_app/Feature/cart/presentation/view/widgets/total_price.dart';
@@ -32,7 +33,14 @@ class CartView extends StatelessWidget {
             const Divider(thickness: 2,height: 34,),
             const TotalPrice(text: "Total", value: r"$50.50"),
             const SizedBox(height: 16,),
-            const CustomButton(),
+            CustomButton(
+              text: "Complete Payment",
+              onTap: () {
+                Navigator.push(context, MaterialPageRoute(builder: (context){
+                  return const PaymentDetailsView();
+                }));
+              },
+            ),
             const SizedBox(height: 16,),
           ],
         ),
