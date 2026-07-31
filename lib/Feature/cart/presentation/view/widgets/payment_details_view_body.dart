@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:payment_app/Feature/cart/presentation/view/thank_you_view.dart';
 import 'package:payment_app/Feature/cart/presentation/view/widgets/custom_button.dart';
 import 'package:payment_app/Feature/cart/presentation/view/widgets/payment_method_list_view.dart';
 import 'custom_credit_card.dart';
@@ -37,6 +38,9 @@ class _PaymentDetailsViewBodyState extends State<PaymentDetailsViewBody> {
                       formKey.currentState!.save();
                     }else{
                       autoValidateMode= AutovalidateMode.always;
+                      setState(() {});
+                      Navigator.push(context, MaterialPageRoute(builder: (context)=>
+                      const ThankYouView()));
                     }
                   },
                 ),

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:payment_app/Core/utilis/styles.dart';
-import 'package:payment_app/Feature/cart/presentation/view/payment_details_view.dart';
 import 'package:payment_app/Feature/cart/presentation/view/widgets/custom_button.dart';
 import 'package:payment_app/Feature/cart/presentation/view/widgets/order_info_item.dart';
+import 'package:payment_app/Feature/cart/presentation/view/widgets/payment_method_list_view.dart';
 import 'package:payment_app/Feature/cart/presentation/view/widgets/total_price.dart';
 
 class CartView extends StatelessWidget {
@@ -36,9 +36,15 @@ class CartView extends StatelessWidget {
             CustomButton(
               text: "Complete Payment",
               onTap: () {
-                Navigator.push(context, MaterialPageRoute(builder: (context){
-                  return const PaymentDetailsView();
-                }));
+                showModalBottomSheet(
+                    context: context,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16)
+                    ),
+                    builder: (context)
+                {
+                  return const PaymentMethodBottomSheet();
+                });
               },
             ),
             const SizedBox(height: 16,),
@@ -49,3 +55,22 @@ class CartView extends StatelessWidget {
   }
 }
 
+class PaymentMethodBottomSheet extends StatelessWidget {
+  const PaymentMethodBottomSheet({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(16.0),
+      child: const Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          SizedBox(height: 16,),
+          PaymentMethodListView(),
+          SizedBox(height: 32,),
+          CustomButton(text: "Continue"),
+        ],
+      ),
+    );
+  }
+}

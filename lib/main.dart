@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:payment_app/Feature/cart/presentation/view/cart_view.dart';
-import 'package:payment_app/Feature/cart/presentation/view/payment_details_view.dart';
 
 void main() {
   runApp(const MyApp());
@@ -14,7 +13,7 @@ class MyApp extends StatelessWidget {
     return const MaterialApp(
       title: 'Payment App',
       debugShowCheckedModeBanner: false,
-      home: PaymentDetailsView(),
+      home: CartView(),
     );
   }
 }

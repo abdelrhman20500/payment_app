@@ -11,7 +11,12 @@ class PaymentDetailsView extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        leading: const Icon(Icons.arrow_back, size: 35,color: Colors.black,),
+        leading: InkWell(
+            onTap: ()
+            {
+              Navigator.pop(context);
+            },
+            child: const Icon(Icons.arrow_back, size: 35,color: Colors.black,)),
         centerTitle: true,
         title: Text("Payment Details", style: Styles.style25),
       ),
