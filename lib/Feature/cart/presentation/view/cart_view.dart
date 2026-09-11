@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:payment_app/Core/utilis/styles.dart';
+import 'package:payment_app/Feature/cart/data/repos/checkout_repo_impl.dart';
 import 'package:payment_app/Feature/cart/presentation/view/widgets/custom_button.dart';
 import 'package:payment_app/Feature/cart/presentation/view/widgets/order_info_item.dart';
-import 'package:payment_app/Feature/cart/presentation/view/widgets/payment_method_list_view.dart';
+import 'package:payment_app/Feature/cart/presentation/view/widgets/payment_method_bottom_sheet.dart';
 import 'package:payment_app/Feature/cart/presentation/view/widgets/total_price.dart';
+import 'package:payment_app/Feature/cart/presentation/view_manager/payment_cubit.dart';
 
 class CartView extends StatelessWidget {
   const CartView({super.key});
@@ -43,7 +46,9 @@ class CartView extends StatelessWidget {
                     ),
                     builder: (context)
                 {
-                  return const PaymentMethodBottomSheet();
+                  return BlocProvider(
+                      create: (context) => PaymentCubit(CheckoutRepoImpl()),
+                      child: const PaymentMethodBottomSheet());
                 });
               },
             ),
@@ -55,22 +60,3 @@ class CartView extends StatelessWidget {
   }
 }
 
-class PaymentMethodBottomSheet extends StatelessWidget {
-  const PaymentMethodBottomSheet({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.all(16.0),
-      child: const Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          SizedBox(height: 16,),
-          PaymentMethodListView(),
-          SizedBox(height: 32,),
-          CustomButton(text: "Continue"),
-        ],
-      ),
-    );
-  }
-}
